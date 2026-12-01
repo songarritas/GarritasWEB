@@ -6,7 +6,8 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Panel de Garritas Mías</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Outfit:wght@400;600;800&display=swap">
+<link rel="preload" href="/fuentes/berkshire-swash.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fuentes/fuentes.css">
 <style>
 :root { --amarillo: #FFF49D; --rosa: #FC97C6; --tinta: #272224; --gris: #57504F; --papel: #FFFBE0; --blanco: #FFFFFF; --linea: #e6e0cf; color-scheme: light; }
 * { box-sizing: border-box; }
@@ -52,6 +53,19 @@ th { font-size: .85rem; color: var(--gris); }
 .switch { display: flex; align-items: center; gap: 10px; font-weight: 700; }
 .switch input { width: 22px; height: 22px; accent-color: var(--tinta); }
 .vista { background: var(--amarillo); border: 2.5px solid var(--tinta); border-radius: 10px; padding: 10px; text-align: center; font-weight: 800; }
+.fotos-mini { display: flex; gap: 8px; flex-wrap: wrap; }
+.fotos-mini figure { margin: 0; position: relative; }
+.fotos-mini img { width: 84px; height: 112px; object-fit: cover; border-radius: 8px; border: 2px solid var(--tinta); display: block; }
+.fotos-mini button { position: absolute; top: -8px; right: -8px; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--tinta); background: var(--blanco); font-weight: 800; cursor: pointer; line-height: 1; }
+.checks { display: flex; gap: 16px; flex-wrap: wrap; font-weight: 600; }
+.checks label { flex-direction: row; align-items: center; gap: 8px; font-weight: 600; }
+.checks input { width: 20px; height: 20px; accent-color: var(--tinta); }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.kpi { background: var(--blanco); border: 2.5px solid var(--tinta); border-radius: 14px; padding: 14px 16px; }
+.kpi b { display: block; font-size: 1.9rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.kpi span { color: var(--gris); font-size: .9rem; }
+.barra { display: grid; grid-template-columns: minmax(110px, 180px) 1fr auto; gap: 10px; align-items: center; font-size: .95rem; }
+.barra i { display: block; height: 14px; background: var(--rosa); border: 2px solid var(--tinta); border-radius: 6px; }
 @media (max-width: 640px) { .card { grid-template-columns: 1fr; } .card .acc { justify-content: flex-start; } }
 </style>
 </head>
@@ -102,6 +116,8 @@ th { font-size: .85rem; color: var(--gris); }
       <button role="tab" aria-selected="false" data-t="resenas">Reseñas<span class="n" id="n-resenas"></span></button>
       <button role="tab" aria-selected="false" data-t="temporada">Banner</button>
       <button role="tab" aria-selected="false" data-t="qr">Carteles QR</button>
+      <button role="tab" aria-selected="false" data-t="disenos">Diseños</button>
+      <button role="tab" aria-selected="false" data-t="metricas">Métricas</button>
     </div>
     <p class="msg" id="p-msg" aria-live="polite"></p>
 
@@ -144,6 +160,43 @@ th { font-size: .85rem; color: var(--gris); }
         <p class="msg" id="n-msg" aria-live="polite"></p>
         <div><button class="btn" type="submit">Crear cartel</button></div>
       </form>
+    </section>
+
+    <section class="panel" id="disenos" hidden>
+      <form class="caja" id="f-diseno">
+        <b id="d-titulo">Sumar un diseño al portfolio</b>
+        <input type="hidden" id="d-id">
+        <label>Nombre<input type="text" id="d-nombre" maxlength="40" required placeholder="Ej: Rubí"></label>
+        <label>Frase corta (debajo de la foto)<input type="text" id="d-bajada" maxlength="80" placeholder="Ej: Rojo y negro con moños 3D"></label>
+        <label>Descripción (se ve al abrir el set)<textarea id="d-desc" maxlength="400"></textarea></label>
+        <div class="checks" role="group" aria-label="Estilo">
+          <label><input type="checkbox" value="delicado" class="d-tag"> Delicado</label>
+          <label><input type="checkbox" value="llamativo" class="d-tag"> Llamativo</label>
+          <label><input type="checkbox" value="personaje" class="d-tag"> Con personaje</label>
+        </div>
+        <div class="fotos-mini" id="d-actuales"></div>
+        <label>Fotos (hasta 6, la primera es la portada)<input type="file" id="d-fotos" accept="image/*" multiple></label>
+        <label class="switch" style="border:0;padding:0"><input type="checkbox" id="d-pub" checked> Mostrarlo en la web</label>
+        <p class="msg" id="d-msg" aria-live="polite"></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit" id="d-btn">Guardar diseño</button><button class="btn neutro" type="button" id="d-cancelar" hidden>Cancelar edición</button></div>
+      </form>
+      <p class="vacio" style="padding:0">Así se ordenan en la web: los favoritos primero y después en este orden.</p>
+      <div id="l-disenos" class="panel"></div>
+    </section>
+
+    <section class="panel" id="metricas" hidden>
+      <div class="filtro"><label style="flex-direction:row;align-items:center;gap:8px">Período
+        <select id="m-periodo"><option value="mes">Este mes</option><option value="pasado">Mes pasado</option><option value="30">Últimos 30 días</option><option value="todo">Desde el principio</option></select></label></div>
+      <div class="kpis" id="m-kpis"></div>
+      <div class="caja"><b>Diseños que más piden</b><div id="m-top" class="panel"></div></div>
+      <div class="caja"><b>Pedidos por estado</b><div id="m-estados" class="panel"></div></div>
+      <p class="vacio" style="padding:0">Los montos son el total estimado que arma la web (precio del set más dijes), no lo que se cobró de verdad: el descuento, el envío o un cambio en el chat no están acá.</p>
+      <div class="caja">
+        <b>Respaldo de los datos</b>
+        <p style="margin:0">El plan gratis de la base no guarda copias. Bajá una cada tanto y guardala en tu compu o en Drive: trae pedidos, consultas, reseñas, diseños, carteles y el banner. Las fotos no entran en el archivo.</p>
+        <p class="msg" id="r-msg" aria-live="polite"></p>
+        <div><button class="btn" type="button" id="r-btn">Descargar respaldo</button></div>
+      </div>
     </section>
   </div>
 </main>
@@ -216,7 +269,7 @@ th { font-size: .85rem; color: var(--gris); }
   document.querySelectorAll(".tabs button").forEach(function (b) {
     b.addEventListener("click", function () {
       document.querySelectorAll(".tabs button").forEach(function (x) { x.setAttribute("aria-selected", String(x === b)); });
-      ["pedidos", "consultas", "resenas", "temporada", "qr"].forEach(function (p) { $(p).hidden = p !== b.dataset.t; });
+      ["pedidos", "consultas", "resenas", "temporada", "qr", "disenos", "metricas"].forEach(function (p) { $(p).hidden = p !== b.dataset.t; });
     });
   });
 
@@ -401,6 +454,202 @@ th { font-size: .85rem; color: var(--gris); }
     });
   });
 
+
+  // ---------- Diseños (portfolio) ----------
+  var BASE_FOTOS = window.GM.url + "/storage/v1/object/public/disenos/";
+  function urlFoto(f) { return f.indexOf("st:") === 0 ? BASE_FOTOS + f.slice(3).split("/").map(encodeURIComponent).join("/") : "/" + f; }
+  function slugDe(t) { return t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 32) || "set"; }
+  function achicar(file) {
+    return new Promise(function (ok, mal) {
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        var esc = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+        c.width = Math.round(img.width * esc); c.height = Math.round(img.height * esc);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+        c.toBlob(function (b) { b ? ok(b) : mal(new Error("foto")); }, "image/jpeg", 0.85);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); mal(new Error("foto")); };
+      img.src = url;
+    });
+  }
+  var disenos = [], fotosEdit = [], fotosQuitar = [];
+  function pintarActuales() {
+    var c = $("d-actuales"); c.replaceChildren();
+    fotosEdit.forEach(function (f, i) {
+      var q = el("button", { type: "button", "aria-label": "Quitar foto", texto: "×" });
+      q.addEventListener("click", function () { if (f.indexOf("st:") === 0) fotosQuitar.push(f.slice(3)); fotosEdit.splice(i, 1); pintarActuales(); });
+      c.appendChild(el("figure", {}, [el("img", { src: urlFoto(f), alt: "" }), q]));
+    });
+  }
+  function limpiarForm() {
+    $("f-diseno").reset(); $("d-id").value = ""; fotosEdit = []; fotosQuitar = []; pintarActuales();
+    $("d-titulo").textContent = "Sumar un diseño al portfolio"; $("d-cancelar").hidden = true; $("d-pub").checked = true;
+  }
+  $("d-cancelar").addEventListener("click", function () { limpiarForm(); $("d-msg").textContent = ""; });
+  function editar(d) {
+    $("d-id").value = d.id; $("d-nombre").value = d.nombre; $("d-bajada").value = d.bajada; $("d-desc").value = d.descripcion; $("d-pub").checked = d.publicado;
+    document.querySelectorAll(".d-tag").forEach(function (c) { c.checked = d.etiquetas.indexOf(c.value) >= 0; });
+    fotosEdit = d.fotos.slice(); fotosQuitar = []; pintarActuales();
+    $("d-titulo").textContent = "Editando: " + d.nombre; $("d-cancelar").hidden = false; $("d-msg").textContent = "";
+    $("f-diseno").scrollIntoView({ behavior: "smooth" });
+  }
+  $("f-diseno").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var id = $("d-id").value, nombre = $("d-nombre").value.trim(), archivos = Array.prototype.slice.call($("d-fotos").files || []);
+    var tags = Array.prototype.filter.call(document.querySelectorAll(".d-tag"), function (c) { return c.checked; }).map(function (c) { return c.value; });
+    if (nombre.length < 2) { $("d-msg").textContent = "Poné un nombre."; return; }
+    if (!tags.length) { $("d-msg").textContent = "Marcá al menos un estilo (delicado, llamativo o con personaje)."; return; }
+    if (fotosEdit.length + archivos.length === 0) { $("d-msg").textContent = "Subí al menos una foto."; return; }
+    if (fotosEdit.length + archivos.length > 6) { $("d-msg").textContent = "Como mucho 6 fotos por diseño."; return; }
+    var actual = disenos.filter(function (x) { return x.id === id; })[0];
+    var slug = actual ? actual.slug : slugDe(nombre);
+    if (!actual) { var base = slug, n = 2; while (disenos.some(function (x) { return x.slug === slug; })) slug = base + "-" + n++; }
+    $("d-btn").disabled = true; $("d-msg").textContent = archivos.length ? "Subiendo fotos..." : "Guardando...";
+    var subidas = [];
+    var cadena = Promise.resolve();
+    archivos.forEach(function (f, i) {
+      cadena = cadena.then(function () { return achicar(f); }).then(function (blob) {
+        var ruta = slug + "/" + Date.now() + "-" + i + ".jpg";
+        return db.storage.from("disenos").upload(ruta, blob, { contentType: "image/jpeg", upsert: false }).then(function (r) { if (r.error) throw r.error; subidas.push("st:" + ruta); });
+      });
+    });
+    cadena.then(function () {
+      var datos = { nombre: nombre, bajada: $("d-bajada").value.trim(), descripcion: $("d-desc").value.trim(), etiquetas: tags, fotos: fotosEdit.concat(subidas), publicado: $("d-pub").checked };
+      if (actual) return db.from("disenos").update(datos).eq("id", id);
+      var minimo = disenos.reduce(function (m, x) { return Math.min(m, x.orden); }, 100);
+      datos.slug = slug; datos.orden = minimo - 10;
+      return db.from("disenos").insert(datos);
+    }).then(function (r) {
+      if (r.error) throw r.error;
+      if (fotosQuitar.length) db.storage.from("disenos").remove(fotosQuitar);
+      $("d-msg").textContent = actual ? "Listo, diseño actualizado. Ya se ve así en la web." : "Listo, diseño publicado. Ya está primero en el portfolio.";
+      limpiarForm(); cargarDisenos();
+    }).catch(function (err) {
+      $("d-msg").textContent = err && err.message === "foto" ? "No pude leer una de las fotos. Probá con otra (JPG o PNG)." : "No se pudo guardar. Probá de nuevo.";
+      if (subidas.length) db.storage.from("disenos").remove(subidas.map(function (x) { return x.slice(3); }));
+    }).then(function () { $("d-btn").disabled = false; });
+  });
+  function mover(i, delta) {
+    var a = disenos[i], b = disenos[i + delta]; if (!a || !b) return;
+    var oa = a.orden, ob = b.orden; if (oa === ob) { ob = oa + delta; }
+    return Promise.all([db.from("disenos").update({ orden: ob }).eq("id", a.id), db.from("disenos").update({ orden: oa }).eq("id", b.id)]).then(cargarDisenos);
+  }
+  function cargarDisenos() {
+    return db.from("disenos").select("*").order("destacado", { ascending: false }).order("orden").then(function (r) {
+      disenos = r.data || []; var caja = $("l-disenos"); caja.replaceChildren();
+      if (!disenos.length) { caja.appendChild(el("p", { clase: "vacio", texto: "Todavía no hay diseños." })); return; }
+      disenos.forEach(function (d, i) {
+        caja.appendChild(el("div", { clase: "card" + (d.publicado ? "" : " hecha") }, [
+          el("div", { style: "display:flex;gap:14px;align-items:flex-start" }, [
+            d.fotos[0] ? el("img", { src: urlFoto(d.fotos[0]), alt: "", style: "width:72px;height:96px;object-fit:cover;border-radius:8px;border:2px solid #272224;flex:none" }) : null,
+            el("div", {}, [
+              el("p", {}, [d.destacado ? el("span", { clase: "chip", texto: "★ Favorito" }) : null, d.publicado ? null : el("span", { clase: "chip", texto: "Oculto" }), el("b", { texto: d.nombre })]),
+              el("p", { texto: d.bajada }),
+              el("p", { clase: "meta", texto: d.etiquetas.map(function (t) { return t === "personaje" ? "con personaje" : t; }).join(" · ") + " · " + d.fotos.length + (d.fotos.length === 1 ? " foto" : " fotos") })
+            ])
+          ]),
+          el("div", { clase: "acc" }, [
+            boton("↑", "neutro", function () { return mover(i, -1); }),
+            boton("↓", "neutro", function () { return mover(i, 1); }),
+            boton(d.destacado ? "★ Quitar favorito" : "☆ Favorito", d.destacado ? "" : "neutro", function () { return db.from("disenos").update({ destacado: !d.destacado }).eq("id", d.id).then(revisar).then(cargarDisenos); }),
+            boton(d.publicado ? "Ocultar" : "Mostrar", "neutro", function () { return db.from("disenos").update({ publicado: !d.publicado }).eq("id", d.id).then(revisar).then(function () { aviso(d.publicado ? "Oculto: ya no se ve en la web." : "Visible en la web."); cargarDisenos(); }); }),
+            boton("Editar", "", function () { editar(d); }),
+            boton("Borrar", "peligro", function () {
+              if (!confirm("¿Borrar " + d.nombre + " del portfolio para siempre?")) return;
+              var propias = d.fotos.filter(function (f) { return f.indexOf("st:") === 0; }).map(function (f) { return f.slice(3); });
+              return db.from("disenos").delete().eq("id", d.id).then(revisar).then(function () { if (propias.length) db.storage.from("disenos").remove(propias); cargarDisenos(); });
+            })
+          ])
+        ]));
+      });
+    });
+  }
+
+  // ---------- Métricas (derivadas: nada guardado, todo sale de los registros) ----------
+  function rango(p) {
+    var hoy = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Argentina/Buenos_Aires" }));
+    if (p === "todo") return { desde: null, hasta: null };
+    if (p === "30") return { desde: new Date(Date.now() - 30 * 864e5), hasta: null };
+    var m = p === "pasado" ? -1 : 0;
+    var d = new Date(hoy.getFullYear(), hoy.getMonth() + m, 1), h = new Date(hoy.getFullYear(), hoy.getMonth() + m + 1, 1);
+    // de medianoche argentina (UTC-3) a medianoche argentina
+    return { desde: new Date(d.getTime() + 3 * 36e5), hasta: new Date(h.getTime() + 3 * 36e5) };
+  }
+  function enRango(q, col, r) { if (r.desde) q = q.gte(col, r.desde.toISOString()); if (r.hasta) q = q.lt(col, r.hasta.toISOString()); return q; }
+  function pesos(n) { return "$" + Math.round(n).toLocaleString("es-AR"); }
+  function cargarMetricas() {
+    var r = rango($("m-periodo").value);
+    var diaAR = function (d) { return d ? new Date(d.getTime() - 3 * 36e5).toISOString().slice(0, 10) : null; };
+    var qv = db.from("visitas_qr").select("cantidad, dia"); if (r.desde) qv = qv.gte("dia", diaAR(r.desde)); if (r.hasta) qv = qv.lt("dia", diaAR(r.hasta));
+    return Promise.all([
+      enRango(db.from("pedidos").select("detalle, total, codigo, estado, creado"), "creado", r).limit(5000),
+      enRango(db.from("consultas").select("id", { count: "exact", head: true }), "creado", r),
+      enRango(db.from("resenas").select("estado"), "creado", r),
+      qv
+    ]).then(function (rs) {
+      var ped = rs[0].data || [], consultas = rs[1].count || 0, res = rs[2].data || [], vis = (rs[3].data || []).reduce(function (a, v) { return a + v.cantidad; }, 0);
+      var ganados = ped.filter(function (p) { return p.estado === "señado" || p.estado === "entregado"; });
+      var monto = ganados.reduce(function (a, p) { return a + (p.total || 0); }, 0), conTotal = ganados.filter(function (p) { return p.total; }).length;
+      var conv = ped.length ? Math.round(ganados.length * 100 / ped.length) : null;
+      var kpis = [
+        [ped.length, "pedidos armados en la web"],
+        [ganados.length, "señados o entregados"],
+        [conv === null ? "—" : conv + "%", "de los pedidos se concretaron"],
+        [ganados.length ? pesos(monto) : "—", "estimado de lo concretado"],
+        [conTotal ? pesos(monto / conTotal) : "—", "ticket promedio estimado"],
+        [consultas, "consultas"],
+        [res.length, "reseñas recibidas (" + res.filter(function (x) { return x.estado === "aprobada"; }).length + " publicadas)"],
+        [vis, "visitas desde carteles QR"]
+      ];
+      var k = $("m-kpis"); k.replaceChildren();
+      kpis.forEach(function (x) { k.appendChild(el("div", { clase: "kpi" }, [el("b", { texto: String(x[0]) }), el("span", { texto: x[1] })])); });
+      // Diseños más pedidos: salen del "Inspirado en ..." que arma la web
+      var cuenta = {};
+      ped.forEach(function (p) { var m = /Inspirado en (.+?)\./.exec(p.detalle || ""); var n = m ? m[1] : "Diseño propio"; cuenta[n] = (cuenta[n] || 0) + 1; });
+      var top = Object.keys(cuenta).map(function (n) { return [n, cuenta[n]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 6);
+      function barras(caja, filas) {
+        caja.replaceChildren(); var max = filas.reduce(function (m, f) { return Math.max(m, f[1]); }, 0);
+        if (!max) { caja.appendChild(el("p", { clase: "vacio", texto: "Sin datos en este período." })); return; }
+        filas.forEach(function (f) { caja.appendChild(el("div", { clase: "barra" }, [el("span", { texto: f[0] }), el("i", { style: "width:" + Math.max(4, Math.round(f[1] * 100 / max)) + "%" }), el("b", { texto: String(f[1]) })])); });
+      }
+      barras($("m-top"), top);
+      barras($("m-estados"), ESTADOS.map(function (e) { return [e.charAt(0).toUpperCase() + e.slice(1), ped.filter(function (p) { return p.estado === e; }).length]; }));
+    });
+  }
+  $("m-periodo").addEventListener("change", cargarMetricas);
+
+  // ---------- Respaldo (idea de AllCars: falla entero antes que salir incompleto) ----------
+  var TABLAS_RESPALDO = [["config", "id"], ["lugares", "slug"], ["disenos", "id"], ["pedidos", "id"], ["consultas", "id"], ["resenas", "id"], ["visitas_qr", "dia"]];
+  function leerTabla(t, clave) {
+    return db.from(t).select("*", { count: "exact", head: true }).then(function (c) {
+      if (c.error) throw c.error;
+      var total = c.count || 0, filas = [], desde = 0;
+      function pagina() {
+        if (desde >= total) return Promise.resolve();
+        var q = db.from(t).select("*").order(clave); if (t === "visitas_qr") q = q.order("lugar");
+        return q.range(desde, desde + 999).then(function (r) {
+          if (r.error) throw r.error; filas = filas.concat(r.data || []); desde += 1000; return pagina();
+        });
+      }
+      return pagina().then(function () { if (filas.length !== total) throw new Error("incompleto " + t); return filas; });
+    });
+  }
+  $("r-btn").addEventListener("click", function () {
+    $("r-btn").disabled = true; $("r-msg").textContent = "Armando el respaldo...";
+    var salida = { formato: "garritas-respaldo", version: 1, generado: new Date().toISOString(), orden_de_restauracion: TABLAS_RESPALDO.map(function (t) { return t[0]; }), filas: {}, tablas: {} };
+    var cadena = Promise.resolve();
+    TABLAS_RESPALDO.forEach(function (t) { cadena = cadena.then(function () { return leerTabla(t[0], t[1]).then(function (f) { salida.tablas[t[0]] = f; salida.filas[t[0]] = f.length; }); }); });
+    cadena.then(function () {
+      var blob = new Blob([JSON.stringify(salida, null, 1)], { type: "application/json" });
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+      a.download = "garritas-respaldo-" + new Date().toISOString().slice(0, 10) + ".json";
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+      var n = Object.keys(salida.filas).reduce(function (s, k) { return s + salida.filas[k]; }, 0);
+      $("r-msg").textContent = "Listo: " + n + " registros. Guardá el archivo en tu compu o en Drive.";
+    }).catch(function () { $("r-msg").textContent = "No se pudo armar completo, así que no se descargó nada. Probá de nuevo en un rato."; })
+      .then(function () { $("r-btn").disabled = false; });
+  });
+
   // ---------- Arranque ----------
   var abierto = false;
   function abrirPanel() {
@@ -412,7 +661,7 @@ th { font-size: .85rem; color: var(--gris); }
       if (r.error || !r.data) { abierto = false; ver("v-sinpermiso"); return; }
       ver("v-panel");
       if (location.hash) history.replaceState(null, "", location.pathname);
-      cargarPedidos(); cargarConsultas(); cargarResenas(); cargarBanner(); cargarQR();
+      cargarPedidos(); cargarConsultas(); cargarResenas(); cargarBanner(); cargarQR(); cargarDisenos(); cargarMetricas();
     });
   }
   db.auth.getSession().then(function (r) {

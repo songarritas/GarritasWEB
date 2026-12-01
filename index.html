@@ -8,13 +8,16 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Garritas Mías · Uñas press on personalizadas">
 <meta property="og:description" content="Pintadas a mano y a tu medida. Envíos a todo el país.">
-<meta property="og:image" content="og.jpg">
+<meta property="og:image" content="https://garritasmias.netlify.app/og.jpg">
+<link rel="canonical" href="https://garritasmias.netlify.app/">
+<meta property="og:url" content="https://garritasmias.netlify.app/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "Garritas Mías", "url": "https://garritasmias.netlify.app/", "logo": "https://garritasmias.netlify.app/wordmark.png", "image": "https://garritasmias.netlify.app/og.jpg", "description": "Uñas postizas press on personalizadas, pintadas a mano y a tu medida. Envíos a todo el país.", "email": "Son.Garritas@gmail.com", "telephone": "+5492233053220", "areaServed": {"@type": "Country", "name": "Argentina"}, "currenciesAccepted": "ARS", "paymentAccepted": "Transferencia, Mercado Pago, efectivo", "sameAs": ["https://instagram.com/garritas.mias"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto sale un set?", "acceptedAnswer": {"@type": "Answer", "text": "$15.000 el set con kit de aplicación, o $13.500 solo las uñas. Los dos incluyen hasta 2 dijes, y cada dije extra suma $700. El envío por correo se cotiza aparte."}}, {"@type": "Question", "name": "¿Cómo se paga?", "acceptedAnswer": {"@type": "Answer", "text": "Con una seña del 50% confirmás tu pedido, y el 50% restante se abona antes del envío. Si retirás en un punto de encuentro, lo pagás en el momento. Aceptamos transferencia, Mercado Pago y efectivo."}}, {"@type": "Question", "name": "¿Cuánto tarda mi pedido?", "acceptedAnswer": {"@type": "Answer", "text": "La elaboración lleva entre 3 y 5 días desde que confirmás tu diseño, tus medidas y la seña. Después se suma lo que tarde el correo, si es por envío."}}, {"@type": "Question", "name": "¿Cuánto duran puestas?", "acceptedAnswer": {"@type": "Answer", "text": "Con una correcta aplicación, entre 2 y 2 semanas y media. Con tu pedido van todos los pasos para ponerlas y sacarlas."}}, {"@type": "Question", "name": "¿Se pueden reusar?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Si las sacás con cuidado, las podés volver a poner las veces que quieras."}}, {"@type": "Question", "name": "¿Cómo me las pongo?", "acceptedAnswer": {"@type": "Answer", "text": "Limá suave el brillo de tu uña, poné el pegamento y presioná cada una unos 30 segundos. Con cada set va una tarjeta con los pasos."}}, {"@type": "Question", "name": "¿Cómo me las saco sin dañar mi uña?", "acceptedAnswer": {"@type": "Answer", "text": "Remojalas unos minutos en agua tibia con jabón y un poco de aceite, y levantalas de a poco. Nunca a la fuerza."}}, {"@type": "Question", "name": "¿Hacen envíos?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, enviamos por correo a toda Argentina. El envío se cotiza según tu ubicación y lo abona la clienta. Si estás cerca, también podés coordinar un punto de encuentro: consultanos dónde estamos."}}, {"@type": "Question", "name": "¿Qué viene en el pedido?", "acceptedAnswer": {"@type": "Answer", "text": "Tu set, pegamento, lima, lima buffer, palito de naranjo, una toallita con alcohol, aceite de cutícula y una tarjeta con los pasos para ponerlas y sacarlas."}}]}</script>
 <meta name="theme-color" content="#272224">
 <link rel="icon" type="image/png" href="favicon.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} [hidden]{display:none!important}</style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Berkshire+Swash&family=Outfit:wght@400;500;600;800&display=swap">
+<link rel="preload" href="/fuentes/berkshire-swash.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fuentes/fuentes.css">
 <style>
 /* Layout: "cuaderno punk". Hoja cuadriculada de fondo en toda la página, bandas negras como cinta, fotos tipo sticker. Una columna en celu, composiciones asimétricas en escritorio. */
 :root {
@@ -120,6 +123,8 @@ section { padding-block: 72px; }
 .set strong { font-family: var(--swash); font-weight: 400; font-size: 1.45rem; line-height: 1.1; }
 .set small { color: var(--gris); font-size: .92rem; }
 .set.oculto { display: none; }
+.set .foto { position: relative; }
+.set .sello { position: absolute; top: -12px; right: -10px; background: var(--rosa); color: var(--tinta); border: 2.5px solid var(--tinta); border-radius: 999px; font: 800 .78rem var(--body); padding: 3px 10px; transform: rotate(6deg); }
 @media (max-width: 900px) { .grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; } .set strong { font-size: 1.2rem; } }
 
 /* Visor */
@@ -379,11 +384,17 @@ section { padding-block: 72px; }
         <button type="button" data-f="personaje" aria-pressed="false">Con personaje</button>
       </div>
       <div class="grilla" id="grilla">
-        <button class="set" type="button" data-set="brisa" data-tags="delicado"><div class="foto"><img src="brisa-1.jpg" alt="Set de uñas press on Brisa con lunares y flores celestes"></div><strong>Brisa</strong><small>Nude con lunares y flores celestes</small></button>
-        <button class="set" type="button" data-set="estrella" data-tags="llamativo"><div class="foto"><img src="estrella-1.jpg" alt="Set de uñas press on Estrella bordó"></div><strong>Estrella bordó</strong><small>Estrellas y detalles plateados</small></button>
-        <button class="set" type="button" data-set="arlequin" data-tags="llamativo personaje"><div class="foto"><img src="arlequin-1.jpg" alt="Set de uñas press on Arlequín con payasos en relieve"></div><strong>Arlequín</strong><small>Payasitos en relieve y rombos</small></button>
-        <button class="set" type="button" data-set="rosa" data-tags="delicado"><div class="foto"><img src="rosa-2.jpg" alt="Set de uñas press on Rosa vino con rayas y flores"></div><strong>Rosa vino</strong><small>Rayas, flores y brillitos</small></button>
-        <button class="set" type="button" data-set="ositos" data-tags="delicado personaje"><div class="foto"><img src="ositos-1.jpg" alt="Set de uñas press on Ositos con cuadrillé rosa"></div><strong>Ositos</strong><small>Cuadrillé rosa con ositos 3D</small></button>
+        <button class="set" type="button" data-set="rubi" data-tags="llamativo"><div class="foto"><img src="rubi-1.jpg" alt="Set de uñas press on Rubí: rojo y negro con moños 3d" loading="lazy"></div><strong>Rubí</strong><small>Rojo y negro con moños 3D</small></button>
+        <button class="set" type="button" data-set="sandia" data-tags="llamativo personaje"><div class="foto"><img src="sandia-1.jpg" alt="Set de uñas press on Sandía y panda: sandía, limón y un panda 3d" loading="lazy"></div><strong>Sandía y panda</strong><small>Sandía, limón y un panda 3D</small></button>
+        <button class="set" type="button" data-set="marina" data-tags="delicado"><div class="foto"><img src="marina-1.jpg" alt="Set de uñas press on Marina: blanco perla, celeste y flor 3d" loading="lazy"></div><strong>Marina</strong><small>Blanco perla, celeste y flor 3D</small></button>
+        <button class="set" type="button" data-set="durazno" data-tags="llamativo"><div class="foto"><img src="durazno-1.jpg" alt="Set de uñas press on Durazno estelar: cortas, durazno con estrellas" loading="lazy"></div><strong>Durazno estelar</strong><small>Cortas, durazno con estrellas</small></button>
+        <button class="set" type="button" data-set="serpiente" data-tags="llamativo"><div class="foto"><img src="serpiente-1.jpg" alt="Set de uñas press on Serpiente dorada: stiletto con serpientes en relieve" loading="lazy"></div><strong>Serpiente dorada</strong><small>Stiletto con serpientes en relieve</small></button>
+        <button class="set" type="button" data-set="safari" data-tags="llamativo"><div class="foto"><img src="safari-1.jpg" alt="Set de uñas press on Safari: nude con animal print y strass" loading="lazy"></div><strong>Safari</strong><small>Nude con animal print y strass</small></button>
+        <button class="set" type="button" data-set="brisa" data-tags="delicado"><div class="foto"><img src="brisa-1.jpg" alt="Set de uñas press on Brisa: nude con lunares y flores celestes" loading="lazy"></div><strong>Brisa</strong><small>Nude con lunares y flores celestes</small></button>
+        <button class="set" type="button" data-set="estrella" data-tags="llamativo"><div class="foto"><img src="estrella-1.jpg" alt="Set de uñas press on Estrella bordó: estrellas y detalles plateados" loading="lazy"></div><strong>Estrella bordó</strong><small>Estrellas y detalles plateados</small></button>
+        <button class="set" type="button" data-set="arlequin" data-tags="llamativo personaje"><div class="foto"><img src="arlequin-1.jpg" alt="Set de uñas press on Arlequín: payasitos en relieve y rombos" loading="lazy"></div><strong>Arlequín</strong><small>Payasitos en relieve y rombos</small></button>
+        <button class="set" type="button" data-set="rosa" data-tags="delicado"><div class="foto"><img src="rosa-2.jpg" alt="Set de uñas press on Rosa vino: rayas, flores y brillitos" loading="lazy"></div><strong>Rosa vino</strong><small>Rayas, flores y brillitos</small></button>
+        <button class="set" type="button" data-set="ositos" data-tags="delicado personaje"><div class="foto"><img src="ositos-1.jpg" alt="Set de uñas press on Ositos: cuadrillé rosa con ositos 3d" loading="lazy"></div><strong>Ositos</strong><small>Cuadrillé rosa con ositos 3D</small></button>
       </div>
     </div>
   </section>
@@ -568,7 +579,7 @@ section { padding-block: 72px; }
 <footer class="pie">
   <div class="wrap">
     <img src="wordmark.png" alt="Garritas Mías">
-    <nav aria-label="Pie de página"><a href="#portfolio">Portfolio</a><a href="#como">Cómo pedir</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a><a href="https://instagram.com/garritas.mias" target="_blank" rel="noopener">Instagram</a></nav>
+    <nav aria-label="Pie de página"><a href="#portfolio">Portfolio</a><a href="#como">Cómo pedir</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a><a href="https://instagram.com/garritas.mias" target="_blank" rel="noopener">Instagram</a><a href="privacidad">Privacidad</a></nav>
     <small>Garritas Mías · Uñas press on personalizadas pintadas a mano · Envíos a todo el país</small>
   </div>
 </footer>
@@ -606,13 +617,9 @@ section { padding-block: 72px; }
 <script src="config.js"></script>
 <script>
 (function () {
-  var sets = {
-    brisa: { t: "Brisa", d: "Base nude con lunares celestes, flores y rayitas. Fresco y delicado, para todos los días.", f: ["brisa-1.jpg"], estilo: "delicado" },
-    estrella: { t: "Estrella bordó", d: "Nude con estrellas bordó y detalles plateados en relieve. Para cuando querés que te las miren.", f: ["estrella-1.jpg", "estrella-2.jpg", "estrella-3.jpg"], estilo: "llamativo" },
-    rosa: { t: "Rosa vino", d: "Rosa empolvado con rayas bordó, flores y brillitos. Romántico sin ser aburrido.", f: ["rosa-2.jpg"], estilo: "delicado" },
-    arlequin: { t: "Arlequín", d: "Rombos, lunares, estrellas y payasitos en relieve, pintados a mano uno por uno.", f: ["arlequin-1.jpg"], estilo: "con personaje" },
-    ositos: { t: "Ositos", d: "Cuadrillé rosa nude con ositos y conejitos 3D. Tierno y prolijo.", f: ["ositos-1.jpg"], estilo: "con personaje" }
-  };
+  // Respaldo: si la base no contesta, la web muestra esta lista (la misma que está escrita en el HTML).
+  var sets = {"rubi": {"t": "Rubí", "b": "Rojo y negro con moños 3D", "d": "Rojo profundo y negro con moños plateados en relieve y texturas a mano. Para las que no pasan desapercibidas.", "tags": ["llamativo"], "f": ["rubi-1.jpg"]}, "sandia": {"t": "Sandía y panda", "b": "Sandía, limón y un panda 3D", "d": "Rodajas de sandía, limón y un panda en relieve sobre base nude. Fresco, divertido y bien de verano.", "tags": ["llamativo", "personaje"], "f": ["sandia-1.jpg"]}, "marina": {"t": "Marina", "b": "Blanco perla, celeste y flor 3D", "d": "Blanco perlado y celeste con una flor en relieve, perlitas y trazos dorados. Delicado y luminoso.", "tags": ["delicado"], "f": ["marina-1.jpg"]}, "durazno": {"t": "Durazno estelar", "b": "Cortas, durazno con estrellas", "d": "Uñas cortas en durazno con estrellas, carey y brillitos. Fáciles de llevar todos los días.", "tags": ["llamativo"], "f": ["durazno-1.jpg"]}, "serpiente": {"t": "Serpiente dorada", "b": "Stiletto con serpientes en relieve", "d": "Stiletto en tonos joya con serpientes, texturas en relieve y dorado. Arte para las manos.", "tags": ["llamativo"], "f": ["serpiente-1.jpg"]}, "safari": {"t": "Safari", "b": "Nude con animal print y strass", "d": "Base nude con animal print, cuadros, lunares y strass. Un clásico con onda.", "tags": ["llamativo"], "f": ["safari-1.jpg"]}, "brisa": {"t": "Brisa", "b": "Nude con lunares y flores celestes", "d": "Base nude con lunares celestes, flores y rayitas. Fresco y delicado, para todos los días.", "tags": ["delicado"], "f": ["brisa-1.jpg"]}, "estrella": {"t": "Estrella bordó", "b": "Estrellas y detalles plateados", "d": "Nude con estrellas bordó y detalles plateados en relieve. Para cuando querés que te las miren.", "tags": ["llamativo"], "f": ["estrella-1.jpg", "estrella-2.jpg", "estrella-3.jpg"]}, "arlequin": {"t": "Arlequín", "b": "Payasitos en relieve y rombos", "d": "Rombos, lunares, estrellas y payasitos en relieve, pintados a mano uno por uno.", "tags": ["llamativo", "personaje"], "f": ["arlequin-1.jpg"]}, "rosa": {"t": "Rosa vino", "b": "Rayas, flores y brillitos", "d": "Rosa empolvado con rayas bordó, flores y brillitos. Romántico sin ser aburrido.", "tags": ["delicado"], "f": ["rosa-2.jpg"]}, "ositos": {"t": "Ositos", "b": "Cuadrillé rosa con ositos 3D", "d": "Cuadrillé rosa nude con ositos y conejitos 3D. Tierno y prolijo.", "tags": ["delicado", "personaje"], "f": ["ositos-1.jpg"]}};
+
   var IG = "https://ig.me/m/garritas.mias";
   var codigo = "";
   var lugarQR = ((location.hash || "").match(/^#qr-([a-z]{3,20})$/) || [])[1] || "";
@@ -635,27 +642,54 @@ section { padding-block: 72px; }
   menu.addEventListener("click", function (e) { if (e.target.tagName === "A") { menu.hidden = true; burger.setAttribute("aria-expanded", "false"); } });
 
   // Filtros
+  var filtroActual = "todos";
   var botones = document.querySelectorAll(".filtros button");
+  function aplicarFiltro() { document.querySelectorAll(".set").forEach(function (s) { s.classList.toggle("oculto", filtroActual !== "todos" && s.dataset.tags.split(" ").indexOf(filtroActual) < 0); }); }
   botones.forEach(function (b) {
     b.addEventListener("click", function () {
       botones.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-      var f = b.dataset.f;
-      document.querySelectorAll(".set").forEach(function (s) { s.classList.toggle("oculto", f !== "todos" && s.dataset.tags.split(" ").indexOf(f) < 0); });
+      filtroActual = b.dataset.f; aplicarFiltro();
     });
   });
+  function estiloDe(s) { return s.tags.indexOf("personaje") >= 0 ? "con personaje" : (s.tags[0] || "llamativo"); }
+  function urlFoto(f) {
+    if (f.indexOf("st:") === 0) return window.GM.url + "/storage/v1/object/public/disenos/" + f.slice(3).split("/").map(encodeURIComponent).join("/");
+    return /^[a-z0-9-]+\.(jpg|jpeg|png|webp)$/i.test(f) ? f : "";
+  }
 
   // Visor
   var visor = document.getElementById("visor"), actual = null, ultimoFoco = null;
   function abrir(id, origen) {
-    var s = sets[id]; actual = id; ultimoFoco = origen;
+    var s = sets[id]; if (!s) return; actual = id; ultimoFoco = origen;
     document.getElementById("visor-titulo").textContent = s.t;
     document.getElementById("visor-desc").textContent = s.d;
     document.getElementById("visor-pista").textContent = s.f.length > 1 ? "Deslizá las fotos para ver más." : "";
-    document.getElementById("visor-fotos").innerHTML = s.f.map(function (src) { return '<img src="' + src + '" alt="' + s.t + '">'; }).join("");
+    var cont = document.getElementById("visor-fotos"); cont.replaceChildren();
+    s.f.forEach(function (f) { var u = urlFoto(f); if (!u) return; var im = document.createElement("img"); im.src = u; im.alt = "Set " + s.t; cont.appendChild(im); });
     visor.hidden = false; document.getElementById("visor-cerrar").focus();
   }
   function cerrar() { visor.hidden = true; if (ultimoFoco) ultimoFoco.focus(); }
-  document.querySelectorAll(".set").forEach(function (b) { b.addEventListener("click", function () { abrir(b.dataset.set, b); }); });
+  document.getElementById("grilla").addEventListener("click", function (e) { var b = e.target.closest(".set"); if (b) abrir(b.dataset.set, b); });
+  // Dibuja la grilla desde una lista (la de la base). Todo con textContent: el texto viene de la base.
+  function dibujarGrilla(lista) {
+    var g = document.getElementById("grilla"), nuevo = {};
+    var frag = document.createDocumentFragment();
+    lista.forEach(function (d) {
+      var fotos = (d.fotos || []).filter(function (f) { return urlFoto(f); });
+      if (!fotos.length) return;
+      nuevo[d.slug] = { t: d.nombre, b: d.bajada || "", d: d.descripcion || d.bajada || "", tags: d.etiquetas || [], f: fotos };
+      var b = document.createElement("button"); b.className = "set"; b.type = "button"; b.dataset.set = d.slug; b.dataset.tags = (d.etiquetas || []).join(" ");
+      var caja = document.createElement("div"); caja.className = "foto";
+      var im = document.createElement("img"); im.src = urlFoto(fotos[0]); im.alt = "Set de uñas press on " + d.nombre + (d.bajada ? ": " + d.bajada.toLowerCase() : ""); im.loading = "lazy";
+      caja.appendChild(im);
+      if (d.destacado) { var se = document.createElement("span"); se.className = "sello"; se.textContent = "★ Favorito"; caja.appendChild(se); }
+      var st = document.createElement("strong"); st.textContent = d.nombre;
+      var sm = document.createElement("small"); sm.textContent = d.bajada || "";
+      b.append(caja, st, sm); frag.appendChild(b);
+    });
+    if (!Object.keys(nuevo).length) return;
+    sets = nuevo; g.replaceChildren(frag); aplicarFiltro();
+  }
   document.getElementById("visor-cerrar").addEventListener("click", cerrar);
   visor.addEventListener("click", function (e) { if (e.target === visor) cerrar(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !visor.hidden) cerrar(); });
@@ -688,7 +722,7 @@ section { padding-block: 72px; }
   form.addEventListener("input", pintar); form.addEventListener("change", pintar);
   document.getElementById("visor-pedir").addEventListener("click", function () {
     var s = sets[actual]; inspirado = s.t;
-    var r = form.querySelector('input[name="estilo"][value="' + s.estilo + '"]'); if (r) r.checked = true;
+    var r = form.querySelector('input[name="estilo"][value="' + estiloDe(s) + '"]'); if (r) r.checked = true;
     pintar(); cerrar(); document.getElementById("armar").scrollIntoView();
   });
   document.getElementById("copiar").addEventListener("click", function () {
@@ -709,6 +743,11 @@ section { padding-block: 72px; }
   // ===== Base de datos =====
   var db = null;
   try { db = window.supabase.createClient(window.GM.url, window.GM.clave, { auth: { persistSession: false, autoRefreshToken: false } }); } catch (e) {}
+
+  // Catálogo de diseños (lo carga Stefy desde el panel)
+  if (db) db.from("disenos").select("slug, nombre, bajada, descripcion, etiquetas, fotos, destacado").eq("publicado", true).order("destacado", { ascending: false }).order("orden").limit(60).then(function (r) {
+    if (r.data && r.data.length) dibujarGrilla(r.data);
+  }, function () {});
 
   // Banner de temporada (lo prende Stefy desde el panel)
   if (db) db.from("config").select("banner_on, banner_texto").eq("id", 1).maybeSingle().then(function (r) {
